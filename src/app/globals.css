@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary-container: #39ff14;
+  --color-background: #121414;
+  --color-surface-container: #1f2020;
+  --color-surface-container-lowest: #0d0e0f;
+  --color-surface-container-highest: #343535;
+  --color-on-surface: #e3e2e2;
+  --color-on-surface-variant: #baccb0;
+  --color-outline-variant: #3c4b35;
+}
+
+:root {
+  --background: #121414;
+  --foreground: #e3e2e2;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans), sans-serif;
+  cursor: none; /* Hide default cursor for customized cinematic lens cursor */
+}
+
+/* Custom scrollbars hidden */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(31, 32, 32, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-button {
+  background: rgba(57, 255, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(57, 255, 20, 0.3);
+}
+
+/* Cinematic widescreen bars - absolute so they scroll away naturally */
+.cinematic-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #090a0a;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#cinematic-bar-top {
+  top: 0;
+  height: 10vh;
+}
+#cinematic-bar-bottom {
+  bottom: 0;
+  height: 10vh;
+}
+
+/* Custom Cinematic Cursor */
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #e3e2e2;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  mix-blend-mode: difference;
+}
+
+/* Hover effects for custom cursor */
+body:hover #custom-cursor {
+  opacity: 1;
+}
+
+/* Glowing Neon Elements */
+.neon-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #39ff14, transparent);
+  height: 1px;
+  width: 100%;
+  opacity: 0.15;
+  filter: blur(1px);
+}
+
+.neon-glow-ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(57,255,20,0.08) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* 3D Camera spaces */
+.camera-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+#camera-space {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.portfolio-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Animation utilities */
+@keyframes spinSlow {
+  from { transform: translateZ(-200px) rotate(0deg); }
+  to { transform: translateZ(-200px) rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 30s linear infinite;
+}
+
+/* Custom vignette for background contrast */
+.scrim-bottom {
+  background: linear-gradient(to top, rgba(18, 20, 20, 1) 0%, rgba(18, 20, 20, 0) 100%);
+}
+
+/* Lenis smooth scrolling config */
+html.lenis {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Premium Neon Button from HCODE design */
+.neon-btn-hcode {
+  --glow-color: #39ff14;
+  position: relative;
+  background: transparent;
+  color: #39ff14;
+  border: 3.5px solid #39ff14;
+  border-radius: 0.8em;
+  padding: 1.2rem 2.2rem;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  transition: all 250ms ease;
+  box-shadow: 0 0 0.8em rgba(57, 255, 20, 0.25), inset 0 0 0.8em rgba(57, 255, 20, 0.25);
+  text-shadow: 0 0 0.5em rgba(57, 255, 20, 0.55);
+  cursor: pointer;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.neon-btn-hcode::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: -3.5px;
+  right: -3.5px;
+  bottom: -3.5px;
+  opacity: 0;
+  z-index: -1;
+  border-radius: 0.8em;
+  background-color: var(--glow-color);
+  box-shadow: 0 0 2.5em 0.3em var(--glow-color);
+  transition: opacity 250ms ease;
+}
+
+.neon-btn-hcode:hover {
+  color: #0c0d0d;
+  background-color: var(--glow-color);
+  box-shadow: 0 0 1.5em var(--glow-color);
+  text-shadow: none;
+}
+
+.neon-btn-hcode:hover::after {
+  opacity: 1;
+}
+
+.neon-btn-hcode:active {
+  transform: scale(0.97);
+}
+
